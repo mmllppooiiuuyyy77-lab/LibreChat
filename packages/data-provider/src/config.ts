@@ -868,7 +868,6 @@ export const alternateName = {
 };
 
 const sharedOpenAIModels = [
-  'gpt-4o-mini',
   'gpt-4o',
   'gpt-4.5-preview',
   'gpt-4.5-preview-2025-02-27',
