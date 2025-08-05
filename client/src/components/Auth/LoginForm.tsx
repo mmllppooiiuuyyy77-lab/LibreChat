@@ -177,6 +177,24 @@ const LoginForm: React.FC<TLoginFormProps> = ({ onSubmit, startupConfig, error, 
             {isSubmitting ? <Spinner /> : localize('com_auth_continue')}
           </Button>
         </div>
+        
+        <div className="mt-4 text-center">
+          <a
+            href="/c/new"
+            className="inline-flex items-center justify-center rounded-2xl bg-blue-600 px-4 py-2 text-sm font-medium text-white transition-colors hover:bg-blue-700"
+          >
+            الدخول كضيف
+          </a>
+        </div>
+        
+        <div className="mt-2 text-center">
+          <a
+            href="/c/new"
+            className="inline-flex items-center justify-center rounded-2xl bg-green-600 px-4 py-2 text-sm font-medium text-white transition-colors hover:bg-green-700"
+          >
+            Guest Login
+          </a>
+        </div>
       </form>
     </>
   );

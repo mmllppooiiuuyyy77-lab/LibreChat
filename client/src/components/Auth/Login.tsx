@@ -106,7 +106,6 @@ function Login() {
         </a>
       </div>
       
-      {/* Botón de invitado adicional para asegurar que se muestre */}
       <div className="mt-2 text-center">
         <a
           href="/c/new"
