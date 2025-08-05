@@ -32,17 +32,10 @@ type EndpointSchema =
 
 export type EndpointSchemaKey = Exclude<EModelEndpoint, EModelEndpoint.chatGPTBrowser>;
 
-const endpointSchemas: Record<EndpointSchemaKey, EndpointSchema> = {
-  [EModelEndpoint.openAI]: openAISchema,
-  [EModelEndpoint.azureOpenAI]: openAISchema,
-  [EModelEndpoint.custom]: openAISchema,
-  [EModelEndpoint.google]: googleSchema,
-  [EModelEndpoint.anthropic]: anthropicSchema,
-  [EModelEndpoint.gptPlugins]: gptPluginsSchema,
-  [EModelEndpoint.assistants]: assistantSchema,
-  [EModelEndpoint.azureAssistants]: assistantSchema,
+const endpointSchemas: Record<string, EndpointSchema> = {
   [EModelEndpoint.agents]: compactAgentsSchema,
-  [EModelEndpoint.bedrock]: bedrockInputSchema,
+  [EModelEndpoint.custom]: openAISchema,
+  [EModelEndpoint.openhands]: compactAgentsSchema,
 };
 
 // const schemaCreators: Record<EModelEndpoint, (customSchema: DefaultSchemaValues) => EndpointSchema> = {
@@ -52,16 +45,8 @@ const endpointSchemas: Record<EndpointSchemaKey, EndpointSchema> = {
 /** Get the enabled endpoints from the `ENDPOINTS` environment variable */
 export function getEnabledEndpoints() {
   const defaultEndpoints: string[] = [
-    EModelEndpoint.openAI,
     EModelEndpoint.agents,
-    EModelEndpoint.assistants,
-    EModelEndpoint.azureAssistants,
-    EModelEndpoint.azureOpenAI,
-    EModelEndpoint.google,
-    EModelEndpoint.chatGPTBrowser,
-    EModelEndpoint.gptPlugins,
-    EModelEndpoint.anthropic,
-    EModelEndpoint.bedrock,
+    EModelEndpoint.openhands,
   ];
 
   const endpointsEnv = process.env.ENDPOINTS ?? '';

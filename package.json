@@ -1,5 +1,5 @@
 {
-  "name": "LibreChat",
+  "name": "BuildX",
   "version": "v0.8.0-rc1",
   "description": "",
   "workspaces": [
@@ -146,5 +146,11 @@
       "admin/",
       "packages/"
     ]
+  },
+  "dependencies": {
+    "@capacitor/android": "^7.4.2",
+    "@capacitor/cli": "^7.4.2",
+    "@capacitor/core": "^7.4.2",
+    "@capacitor/splash-screen": "^7.0.1"
   }
 }

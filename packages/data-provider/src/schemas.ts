@@ -16,29 +16,24 @@ export enum AuthType {
 export const authTypeSchema = z.nativeEnum(AuthType);
 
 export enum EModelEndpoint {
-  azureOpenAI = 'azureOpenAI',
+  agents = 'agents',
+  custom = 'custom',
+  openhands = 'openhands',
   openAI = 'openAI',
   google = 'google',
   anthropic = 'anthropic',
-  assistants = 'assistants',
-  azureAssistants = 'azureAssistants',
-  agents = 'agents',
-  custom = 'custom',
-  bedrock = 'bedrock',
-  /** @deprecated */
-  chatGPTBrowser = 'chatGPTBrowser',
-  /** @deprecated */
   gptPlugins = 'gptPlugins',
+  azureOpenAI = 'azureOpenAI',
+  azureAssistants = 'azureAssistants',
+  assistants = 'assistants',
+  chatGPTBrowser = 'chatGPTBrowser',
+  bedrock = 'bedrock',
 }
 
 export const paramEndpoints = new Set<EModelEndpoint | string>([
   EModelEndpoint.agents,
-  EModelEndpoint.openAI,
-  EModelEndpoint.bedrock,
-  EModelEndpoint.azureOpenAI,
-  EModelEndpoint.anthropic,
   EModelEndpoint.custom,
-  EModelEndpoint.google,
+  EModelEndpoint.openhands,
 ]);
 
 export enum BedrockProviders {

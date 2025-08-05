@@ -84,6 +84,16 @@ function Login() {
           setError={setError}
         />
       )}
+      {/* Guest Login Button */}
+      <div className="mt-4">
+        <button
+          onClick={() => login({ email: 'guest@buildx.com', password: 'guest123' })}
+          className="w-full h-12 rounded-2xl bg-blue-600 text-white font-medium transition-colors hover:bg-blue-700"
+        >
+          {localize('com_auth_continue_as_guest')}
+        </button>
+      </div>
+      
       {startupConfig?.registrationEnabled === true && (
         <p className="my-4 text-center text-sm font-light text-gray-700 dark:text-white">
           {' '}

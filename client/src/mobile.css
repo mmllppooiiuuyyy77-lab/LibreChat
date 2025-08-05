@@ -31,8 +31,9 @@
 
 @media (max-width: 767px) {
   .nav {
-    width: calc(100% - 10px)  ;
+    width: calc(100% - 10px);
     transition: all 0.15s;
+    max-width: 100%;
   }
   .nav-mask {
     position: fixed;
@@ -104,11 +105,22 @@
   }
 
   .input-panel {
+    padding: 8px;
   }
 
-  .nav-open-button
-  {
+  .nav-open-button {
     visibility: hidden;
+  }
+  
+  /* Improve mobile text input */
+  textarea {
+    font-size: 16px !important;
+  }
+  
+  /* Improve mobile buttons */
+  button {
+    min-height: 44px;
+    min-width: 44px;
   }
 }
 
@@ -138,12 +150,13 @@
     position: fixed;
     z-index: 66;
     top: 0;
-    max-width: 320px;
+    max-width: 100%;
+    width: 100%;
 
     /* max-width: 260px; */
 
     bottom: 0;
-    right: 0
+    right: 0;
     /* opacity: 0; */
   }
   .sidenav-mask {
@@ -371,4 +384,32 @@ p.whitespace-pre-wrap a, li a {
 
 .dark p.whitespace-pre-wrap a, .dark li a {
   color: #52a0ff;
+}
+
+/* RTL support for Arabic */
+[dir="rtl"] {
+  text-align: right;
+}
+
+[dir="rtl"] .input-panel {
+  direction: rtl;
+}
+
+[dir="rtl"] textarea {
+  text-align: right;
+}
+
+/* Additional mobile optimizations */
+@media (max-width: 767px) {
+  body {
+    overscroll-behavior: none;
+  }
+  
+  .chat-container {
+    padding: 8px;
+  }
+  
+  .message-content {
+    font-size: 16px;
+  }
 }

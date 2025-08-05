@@ -14,16 +14,20 @@ async function loadDefaultEndpointsConfig(req) {
   const enabledEndpoints = getEnabledEndpoints();
 
   const endpointConfig = {
-    [EModelEndpoint.openAI]: config[EModelEndpoint.openAI],
     [EModelEndpoint.agents]: config[EModelEndpoint.agents],
-    [EModelEndpoint.assistants]: assistants,
-    [EModelEndpoint.azureAssistants]: azureAssistants,
-    [EModelEndpoint.azureOpenAI]: azureOpenAI,
-    [EModelEndpoint.google]: google,
-    [EModelEndpoint.chatGPTBrowser]: chatGPTBrowser,
-    [EModelEndpoint.gptPlugins]: gptPlugins,
-    [EModelEndpoint.anthropic]: config[EModelEndpoint.anthropic],
-    [EModelEndpoint.bedrock]: config[EModelEndpoint.bedrock],
+    // Agregamos el agente OpenHands
+    'openhands': {
+      title: 'OpenHands',
+      models: [
+        {
+          name: 'OpenHands Agent',
+          id: 'openhands-agent',
+          description: 'OpenHands AI Agent',
+        }
+      ],
+      iconURL: '/assets/openai-logo.svg',
+      isEnabled: true,
+    },
   };
 
   const orderedAndFilteredEndpoints = enabledEndpoints.reduce((config, key, index) => {
